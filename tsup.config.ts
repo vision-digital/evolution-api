@@ -3,7 +3,7 @@ import { cpSync } from 'node:fs';
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src'],
+  entry: ['src', '!src/**/*.test.ts'],
   outDir: 'dist',
   splitting: false,
   sourcemap: true,
