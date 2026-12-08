@@ -153,6 +153,7 @@ import { PassThrough, Readable } from 'stream';
 import { v4 } from 'uuid';
 
 import { BaileysMessageProcessor } from './baileysMessage.processor';
+import { registerStatusAck } from './statusAck';
 import { useVoiceCallsBaileys } from './voiceCalls/useVoiceCallsBaileys';
 
 export interface ExtendedIMessageKey extends proto.IMessageKey {
@@ -702,6 +703,8 @@ export class BaileysStartupService extends ChannelStartupService {
     }
 
     this.eventHandler();
+
+    registerStatusAck(this.client, (error) => this.logger.error(['Failed to ack status stanza', error]));
 
     this.client.ws.on('CB:call', (packet) => {
       console.log('CB:call', packet);
